@@ -1,0 +1,76 @@
+{
+  "name": "CUI UG Regulations 2006",
+  "version": 1,
+  "status": "PUBLISHED",
+  "gradeScale": [
+    { "grade": "A", "min": 85, "points": 4.0 },
+    { "grade": "A-", "min": 80, "points": 3.66 },
+    { "grade": "B+", "min": 75, "points": 3.33 },
+    { "grade": "B", "min": 71, "points": 3.0 },
+    { "grade": "B-", "min": 68, "points": 2.66 },
+    { "grade": "C+", "min": 64, "points": 2.33 },
+    { "grade": "C", "min": 61, "points": 2.0 },
+    { "grade": "C-", "min": 58, "points": 1.66 },
+    { "grade": "D+", "min": 54, "points": 1.3 },
+    { "grade": "D", "min": 50, "points": 1.0 },
+    { "grade": "F", "min": 0, "points": 0.0 }
+  ],
+  "passGrade": "D",
+  "minCreditsPerTerm": 12,
+  "maxCreditsPerTerm": 21,
+  "maxSummerCredits": 9,
+  "repeatPolicy": "BEST_GRADE",
+  "probationBelowCgpa": 2.0,
+  "dismissAfterProbations": 2,
+  "maxSemesters": 12,
+  "sources": {
+    "gradeScale": {
+      "doc": "UG Regulations 2006",
+      "clause": "cl. 17(b)",
+      "lastVerified": "2026-11-29",
+      "verified": true
+    },
+    "passGrade": {
+      "doc": "UG Regulations 2006",
+      "clause": "cl. 17(a)",
+      "lastVerified": "2026-11-29",
+      "verified": true
+    },
+    "creditLimits": {
+      "doc": "UG Regulations 2006",
+      "clause": "cl. 14(e), 14(f)",
+      "lastVerified": "2026-11-29",
+      "verified": true
+    },
+    "probation": {
+      "doc": "UG Regulations 2006",
+      "clause": "cl. 18(b)",
+      "lastVerified": "2026-11-29",
+      "verified": true
+    },
+    "dismissal": {
+      "doc": "UG Regulations 2006",
+      "clause": "cl. 18(c)",
+      "lastVerified": "2026-11-29",
+      "verified": true
+    },
+    "maxSemesters": {
+      "doc": "UG Regulations 2006",
+      "clause": "cl. 4, Schedule A",
+      "lastVerified": "2026-11-29",
+      "verified": true
+    },
+    "repeatPolicy": {
+      "doc": "UG Regulations 2006",
+      "clause": "Not stated in 2006 regs (placeholder)",
+      "lastVerified": "2026-11-29",
+      "verified": false
+    },
+    "maxSummerCredits": {
+      "doc": "UG Regulations 2006",
+      "clause": "Not stated (placeholder)",
+      "lastVerified": "2026-11-29",
+      "verified": false
+    }
+  }
+}

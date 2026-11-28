@@ -1,0 +1,6 @@
+{
+  "name": "Pathwise",
+  "description": "Deterministic degree audit, CGPA tracker, semester roadmap planner, and what-if consequence simulator for CS department students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

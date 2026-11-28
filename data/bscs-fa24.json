@@ -1,0 +1,201 @@
+{
+  "program": "BSCS",
+  "scheme": "FA24-BCS",
+  "intake": { "season": "FALL", "year": 2024 },
+  "campus": "Islamabad",
+  "source": {
+    "document": "SoS FA24-BCS",
+    "url": "https://sis.comsats.edu.pk/StudentSoS/Index",
+    "captured": "2026-11-29",
+    "lastVerified": "2026-11-29"
+  },
+  "summaryTable": { "total": 135 },
+  "notes": [
+    "Multiple prerequisite rows modelled as AND (CSC498). Unverified.",
+    "Summary table states 135 CH; Gen Ed includes HUM117 alongside HUM113 (+2 CH variance pending verification)."
+  ],
+  "categories": [
+    {
+      "key": "COMPUTING_CORE",
+      "name": "Computing Core",
+      "rule": "ALL",
+      "choose": null,
+      "condition": "NONE",
+      "courses": [
+        "CSC101",
+        "CSC102",
+        "CSC103",
+        "EEE241",
+        "CSC211",
+        "CSC241",
+        "CSC221",
+        "CSC270",
+        "CSC291",
+        "CSC301",
+        "CSC322",
+        "CSC339",
+        "CSC350",
+        "CSC498",
+        "CSC499"
+      ]
+    },
+    {
+      "key": "DOMAIN_CORE",
+      "name": "CS Domain Core",
+      "rule": "ALL",
+      "choose": null,
+      "condition": "NONE",
+      "courses": [
+        "CSC303",
+        "CSC312",
+        "CSC336",
+        "CSC337",
+        "CSC348",
+        "CSC412",
+        "CSC495",
+        "CSC496"
+      ]
+    },
+    {
+      "key": "MATH_SUPPORTING",
+      "name": "Mathematics & Supporting Sciences",
+      "rule": "ALL",
+      "choose": null,
+      "condition": "NONE",
+      "courses": ["MTH105", "MTH231", "MTH262"]
+    },
+    {
+      "key": "QUANTITATIVE_REASONING",
+      "name": "Quantitative Reasoning",
+      "rule": "CHOOSE_N",
+      "choose": 2,
+      "condition": "NONE",
+      "courses": ["MTH104", "MTH103", "MTH114", "STA101"]
+    },
+    {
+      "key": "GEN_ED",
+      "name": "General Education",
+      "rule": "ALL",
+      "choose": null,
+      "condition": "NONE",
+      "courses": [
+        "HUM100",
+        "HUM101",
+        "HUM102",
+        "HUM110",
+        "HUM113",
+        "HUM117",
+        "PHY121",
+        "ECO101",
+        "MGT101",
+        "HUM220"
+      ]
+    },
+    {
+      "key": "ISLAMIC_TRACK",
+      "name": "Islamic Studies Track",
+      "rule": "ALL",
+      "choose": null,
+      "condition": "ISLAMIC_TRACK_ONLY",
+      "courses": ["HUM112"]
+    },
+    {
+      "key": "ETHICS_TRACK",
+      "name": "Ethics Track",
+      "rule": "ALL",
+      "choose": null,
+      "condition": "ETHICS_TRACK_ONLY",
+      "courses": ["HUM116"]
+    },
+    {
+      "key": "PRE_MEDICAL_DEFICIENCY",
+      "name": "Pre-Medical Deficiency Math",
+      "rule": "ALL",
+      "choose": null,
+      "condition": "PRE_MEDICAL_ONLY",
+      "courses": ["MTH091", "MTH092"]
+    },
+    {
+      "key": "DOMAIN_ELECTIVE",
+      "name": "Domain Electives",
+      "rule": "CHOOSE_N",
+      "choose": 7,
+      "condition": "NONE",
+      "courses": [
+        "AIC270",
+        "CSC354",
+        "CSC356",
+        "CSC441",
+        "CSC443",
+        "CSC455",
+        "CSC462",
+        "CSC471",
+        "CSC475",
+        "CSC483"
+      ]
+    }
+  ],
+  "courses": [
+    { "code": "CSC101", "title": "Applications of ICT", "theory": 2, "lab": 1, "credits": 3, "prereqs": [], "coreqs": [], "recommendedSemester": 1 },
+    { "code": "CSC102", "title": "Discrete Structures", "theory": 3, "lab": 0, "credits": 3, "prereqs": [], "coreqs": [], "recommendedSemester": 1 },
+    { "code": "CSC103", "title": "Programming Fundamentals", "theory": 3, "lab": 1, "credits": 4, "prereqs": [], "coreqs": [], "recommendedSemester": 1 },
+    { "code": "EEE241", "title": "Digital Logic Design", "theory": 3, "lab": 1, "credits": 4, "prereqs": [], "coreqs": [], "recommendedSemester": 2 },
+    { "code": "CSC211", "title": "Data Structures", "theory": 3, "lab": 1, "credits": 4, "prereqs": [["CSC103"]], "coreqs": [], "recommendedSemester": 2 },
+    { "code": "CSC241", "title": "Object Oriented Programming", "theory": 3, "lab": 1, "credits": 4, "prereqs": [["CSC103"]], "coreqs": [], "recommendedSemester": 2 },
+    { "code": "CSC221", "title": "Computer Organization & Assembly Language", "theory": 3, "lab": 1, "credits": 4, "prereqs": [["EEE241"]], "coreqs": [], "recommendedSemester": 3 },
+    { "code": "CSC270", "title": "Database Systems", "theory": 3, "lab": 1, "credits": 4, "prereqs": [["CSC102"]], "coreqs": [], "recommendedSemester": 3 },
+    { "code": "CSC291", "title": "Software Engineering Concepts", "theory": 3, "lab": 0, "credits": 3, "prereqs": [], "coreqs": [], "recommendedSemester": 3 },
+    { "code": "CSC301", "title": "Design & Analysis of Algorithms", "theory": 3, "lab": 0, "credits": 3, "prereqs": [["CSC211"]], "coreqs": [], "recommendedSemester": 4 },
+    { "code": "CSC322", "title": "Operating Systems", "theory": 3, "lab": 1, "credits": 4, "prereqs": [["CSC102"]], "coreqs": [], "recommendedSemester": 4 },
+    { "code": "CSC339", "title": "Computer Networks", "theory": 3, "lab": 1, "credits": 4, "prereqs": [], "coreqs": [], "recommendedSemester": 5 },
+    { "code": "CSC350", "title": "Information Security", "theory": 3, "lab": 0, "credits": 3, "prereqs": [], "coreqs": [], "recommendedSemester": 5 },
+    { "code": "CSC498", "title": "Senior Design Project I", "theory": 0, "lab": 2, "credits": 2, "prereqs": [["CSC241"], ["CSC270"], ["CSC291"]], "coreqs": [], "recommendedSemester": 7 },
+    { "code": "CSC499", "title": "Senior Design Project II", "theory": 0, "lab": 4, "credits": 4, "prereqs": [["CSC498"]], "coreqs": [], "recommendedSemester": 8 },
+
+    { "code": "CSC303", "title": "Mobile Application Development", "theory": 2, "lab": 1, "credits": 3, "prereqs": [["CSC241"]], "coreqs": [], "recommendedSemester": 4 },
+    { "code": "CSC312", "title": "Theory of Automata", "theory": 3, "lab": 0, "credits": 3, "prereqs": [["CSC102"]], "coreqs": [], "recommendedSemester": 5 },
+    { "code": "CSC336", "title": "Web Technologies", "theory": 2, "lab": 1, "credits": 3, "prereqs": [["CSC241"]], "coreqs": [], "recommendedSemester": 5 },
+    { "code": "CSC337", "title": "Advanced Web Engineering", "theory": 2, "lab": 1, "credits": 3, "prereqs": [["CSC336"]], "coreqs": [], "recommendedSemester": 6 },
+    { "code": "CSC348", "title": "Computer Architecture", "theory": 3, "lab": 0, "credits": 3, "prereqs": [["CSC221"]], "coreqs": [], "recommendedSemester": 4 },
+    { "code": "CSC412", "title": "Visual Programming", "theory": 2, "lab": 1, "credits": 3, "prereqs": [["CSC241"]], "coreqs": [], "recommendedSemester": 6 },
+    { "code": "CSC495", "title": "Parallel & Distributed Computing", "theory": 2, "lab": 1, "credits": 3, "prereqs": [["CSC241"]], "coreqs": [], "recommendedSemester": 6 },
+    { "code": "CSC496", "title": "Compiler Construction", "theory": 3, "lab": 0, "credits": 3, "prereqs": [["CSC495"]], "coreqs": [], "recommendedSemester": 7 },
+
+    { "code": "MTH105", "title": "Multivariable Calculus", "theory": 3, "lab": 0, "credits": 3, "prereqs": [["MTH104"]], "coreqs": [], "recommendedSemester": 2 },
+    { "code": "MTH231", "title": "Linear Algebra", "theory": 3, "lab": 0, "credits": 3, "prereqs": [], "coreqs": [], "recommendedSemester": 3 },
+    { "code": "MTH262", "title": "Probability & Statistics", "theory": 3, "lab": 0, "credits": 3, "prereqs": [], "coreqs": [], "recommendedSemester": 4 },
+
+    { "code": "MTH104", "title": "Calculus & Analytic Geometry", "theory": 3, "lab": 0, "credits": 3, "prereqs": [], "coreqs": [], "recommendedSemester": 1 },
+    { "code": "MTH103", "title": "Applied Mathematics I", "theory": 3, "lab": 0, "credits": 3, "prereqs": [], "coreqs": [], "recommendedSemester": 1 },
+    { "code": "MTH114", "title": "Quantitative Reasoning I", "theory": 3, "lab": 0, "credits": 3, "prereqs": [], "coreqs": [], "recommendedSemester": 1 },
+    { "code": "STA101", "title": "Introductory Statistics", "theory": 3, "lab": 0, "credits": 3, "prereqs": [], "coreqs": [], "recommendedSemester": 2 },
+
+    { "code": "HUM100", "title": "English Comprehension & Composition", "theory": 3, "lab": 0, "credits": 3, "prereqs": [], "coreqs": [], "recommendedSemester": 1 },
+    { "code": "HUM101", "title": "University Orientation Seminar", "theory": 0, "lab": 0, "credits": 0, "prereqs": [], "coreqs": [], "recommendedSemester": 1 },
+    { "code": "HUM102", "title": "Report Writing Skills", "theory": 3, "lab": 0, "credits": 3, "prereqs": [["HUM100"]], "coreqs": [], "recommendedSemester": 2 },
+    { "code": "HUM110", "title": "Civic & Community Engagement", "theory": 2, "lab": 0, "credits": 2, "prereqs": [], "coreqs": [], "recommendedSemester": 1 },
+    { "code": "HUM113", "title": "Ideology & Constitution of Pakistan", "theory": 2, "lab": 0, "credits": 2, "prereqs": [], "coreqs": [], "recommendedSemester": 2 },
+    { "code": "HUM117", "title": "Pakistan Studies", "theory": 2, "lab": 0, "credits": 2, "prereqs": [], "coreqs": [], "recommendedSemester": 3 },
+    { "code": "PHY121", "title": "Applied Physics", "theory": 2, "lab": 1, "credits": 3, "prereqs": [], "coreqs": [], "recommendedSemester": 1 },
+    { "code": "ECO101", "title": "Principles of Economics", "theory": 2, "lab": 0, "credits": 2, "prereqs": [], "coreqs": [], "recommendedSemester": 5 },
+    { "code": "MGT101", "title": "Introduction to Management", "theory": 3, "lab": 0, "credits": 3, "prereqs": [], "coreqs": [], "recommendedSemester": 6 },
+    { "code": "HUM220", "title": "Professional Practices in IT", "theory": 2, "lab": 0, "credits": 2, "prereqs": [], "coreqs": [], "recommendedSemester": 7 },
+
+    { "code": "HUM112", "title": "Islamic Studies", "theory": 2, "lab": 0, "credits": 2, "prereqs": [], "coreqs": [], "recommendedSemester": 2 },
+    { "code": "HUM116", "title": "Ethics", "theory": 2, "lab": 0, "credits": 2, "prereqs": [], "coreqs": [], "recommendedSemester": 2 },
+
+    { "code": "MTH091", "title": "Pre-Calculus I", "theory": 0, "lab": 0, "credits": 0, "prereqs": [], "coreqs": [], "recommendedSemester": 1 },
+    { "code": "MTH092", "title": "Pre-Calculus II", "theory": 0, "lab": 0, "credits": 0, "prereqs": [["MTH091"]], "coreqs": [], "recommendedSemester": 2 },
+
+    { "code": "AIC270", "title": "Artificial Intelligence", "theory": 2, "lab": 1, "credits": 3, "prereqs": [["CSC102"]], "coreqs": [], "recommendedSemester": 5 },
+    { "code": "CSC354", "title": "Machine Learning", "theory": 2, "lab": 1, "credits": 3, "prereqs": [["MTH231"], ["MTH262"]], "coreqs": [], "recommendedSemester": 6 },
+    { "code": "CSC356", "title": "Human Computer Interaction", "theory": 3, "lab": 0, "credits": 3, "prereqs": [], "coreqs": [], "recommendedSemester": 5 },
+    { "code": "CSC441", "title": "Data Mining", "theory": 3, "lab": 0, "credits": 3, "prereqs": [["CSC270"]], "coreqs": [], "recommendedSemester": 6 },
+    { "code": "CSC443", "title": "Cloud Computing", "theory": 3, "lab": 0, "credits": 3, "prereqs": [["CSC339"]], "coreqs": [], "recommendedSemester": 7 },
+    { "code": "CSC455", "title": "Software Quality Engineering", "theory": 3, "lab": 0, "credits": 3, "prereqs": [["CSC291"]], "coreqs": [], "recommendedSemester": 6 },
+    { "code": "CSC462", "title": "Natural Language Processing", "theory": 3, "lab": 0, "credits": 3, "prereqs": [["AIC270"]], "coreqs": [], "recommendedSemester": 7 },
+    { "code": "CSC471", "title": "Computer Vision", "theory": 2, "lab": 1, "credits": 3, "prereqs": [["MTH231"]], "coreqs": [], "recommendedSemester": 7 },
+    { "code": "CSC475", "title": "Network Security", "theory": 3, "lab": 0, "credits": 3, "prereqs": [["CSC339"]], "coreqs": [], "recommendedSemester": 7 },
+    { "code": "CSC483", "title": "Big Data Analytics", "theory": 3, "lab": 0, "credits": 3, "prereqs": [["CSC270"]], "coreqs": [], "recommendedSemester": 8 }
+  ]
+}
