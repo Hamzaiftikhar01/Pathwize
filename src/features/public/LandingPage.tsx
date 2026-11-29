@@ -16,6 +16,9 @@ import {
 } from '../../components/ui/index.tsx';
 import { api, extractApiError } from '../../lib/api.ts';
 import { useAuth } from '../../lib/authContext.tsx';
+import campusPanorama from '../../assets/images/islamabad_campus_panorama_1795911833193.jpg';
+import campusCsBlock from '../../assets/images/islamabad_cs_block_1795911834298.jpg';
+import campusLawns from '../../assets/images/islamabad_campus_lawns_1795911833625.jpg';
 
 export function LandingPage() {
   const { me, refetchMe } = useAuth();
@@ -60,6 +63,9 @@ export function LandingPage() {
           >
             <a href="#features" className="hover:text-[#101828] transition-colors whitespace-nowrap shrink-0">
               Features
+            </a>
+            <a href="#campus" className="hover:text-[#101828] transition-colors whitespace-nowrap shrink-0">
+              Campus
             </a>
             <a href="#programs" className="hover:text-[#101828] transition-colors whitespace-nowrap shrink-0">
               Programs
@@ -233,6 +239,91 @@ export function LandingPage() {
               baseline vs. scenario graduation terms, CGPA change, and exact dependency chains—then
               apply only if you confirm.
             </p>
+          </div>
+        </section>
+
+        {/* COMSATS University Islamabad Campus Showcase */}
+        <section id="campus" className="mt-14">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
+            <div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0F766E] font-semibold">
+                COMSATS UNIVERSITY ISLAMABAD
+              </div>
+              <h2 className="text-[22px] sm:text-[24px] font-bold text-[#101828] tracking-tight mt-1">
+                Park Road Campus, Islamabad
+              </h2>
+              <p className="text-[14px] text-[#475467] mt-1 max-w-2xl">
+                Degree audits, prerequisite graphs, and semester roadmaps calibrated for Islamabad
+                campus Computer Science cohorts.
+              </p>
+            </div>
+            {!me && (
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={handleDemoStudent}
+                disabled={demoLoading}
+              >
+                {demoLoading ? 'Loading demo...' : 'Try Islamabad Demo Student'}
+              </Button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            {/* Primary wide panorama */}
+            <figure className="lg:col-span-7 relative overflow-hidden rounded-2xl border border-[#E4E7EC] bg-[#101828] shadow-[0_1px_2px_rgba(16,24,40,0.05)] aspect-[16/10] lg:aspect-auto lg:min-h-[380px]">
+              <img
+                src={campusPanorama}
+                alt="COMSATS University Islamabad Park Road campus red-brick academic blocks and central green lawns"
+                className="w-full h-full object-cover"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101828]/85 via-[#101828]/40 to-transparent p-5 pt-14">
+                <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/80">
+                  MAIN CAMPUS PANORAMA
+                </div>
+                <div className="text-[16px] font-semibold text-white mt-0.5">
+                  Academic Blocks &amp; Central Lawns
+                </div>
+                <p className="text-[13px] text-white/80 mt-0.5">
+                  Park Road, Chak Shahzad, Islamabad
+                </p>
+              </figcaption>
+            </figure>
+
+            {/* Secondary stacked pair */}
+            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+              <figure className="relative overflow-hidden rounded-2xl border border-[#E4E7EC] bg-[#101828] shadow-[0_1px_2px_rgba(16,24,40,0.05)] aspect-[16/10]">
+                <img
+                  src={campusCsBlock}
+                  alt="Computer Science red-brick academic building exterior at COMSATS University Islamabad"
+                  className="w-full h-full object-cover"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101828]/85 via-[#101828]/35 to-transparent p-4 pt-12">
+                  <div className="text-[14px] font-semibold text-white">
+                    Computer Science Academic Block
+                  </div>
+                  <p className="text-[12px] text-white/80 mt-0.5">
+                    BSCS, BSAI, BSSE &amp; BSDS degree tracks
+                  </p>
+                </figcaption>
+              </figure>
+
+              <figure className="relative overflow-hidden rounded-2xl border border-[#E4E7EC] bg-[#101828] shadow-[0_1px_2px_rgba(16,24,40,0.05)] aspect-[16/10]">
+                <img
+                  src={campusLawns}
+                  alt="Terraced green campus lawns and walkways with Margalla Hills view at COMSATS University Islamabad"
+                  className="w-full h-full object-cover"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101828]/85 via-[#101828]/35 to-transparent p-4 pt-12">
+                  <div className="text-[14px] font-semibold text-white">
+                    Campus Lawns &amp; Walkways
+                  </div>
+                  <p className="text-[12px] text-white/80 mt-0.5">
+                    Margalla Hills backdrop in Islamabad
+                  </p>
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </section>
 

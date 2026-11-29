@@ -57,11 +57,16 @@ async function startServer() {
     })
   );
 
+  app.set('etag', false);
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
   app.use(requestLogger);
 
-  // API v1
+  // API v1 (never cache authenticated API responses)
+  app.use('/api/v1', (_req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store');
+    next();
+  });
   app.use('/api/v1', createApiRouter());
   app.use(errorHandler);
 

@@ -1,11 +1,11 @@
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import bcrypt from 'bcryptjs';
 import { eq } from 'drizzle-orm';
-import bscsRaw from '../../data/bscs-fa24.json';
-import bsaiRaw from '../../data/bsai-fa26.json';
-import regRaw from '../../data/regulations-2006.json';
 import { validateSchemeJson } from '../../engine/schemeValidator.ts';
-import type { SchemeJsonInput } from '../../shared/types.ts';
+import type { GradeScaleEntry, RepeatPolicy, RuleRef, SchemeJsonInput } from '../../shared/types.ts';
 import { db } from '../../src/db/index.ts';
 import {
   attempts,
@@ -22,6 +22,33 @@ import {
   users,
 } from '../../src/db/schema.ts';
 import { config } from '../config.ts';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+interface RegulationsJson {
+  name: string;
+  version: number;
+  passGrade: string;
+  minCreditsPerTerm: number;
+  maxCreditsPerTerm: number;
+  maxSummerCredits: number | null;
+  repeatPolicy: RepeatPolicy;
+  probationBelowCgpa: number;
+  dismissAfterProbations: number;
+  maxSemesters: number;
+  gradeScale: GradeScaleEntry[];
+  sources: Record<string, RuleRef>;
+}
+
+function loadJsonFile<T>(relativePath: string): T {
+  const fullPath = path.resolve(__dirname, relativePath);
+  return JSON.parse(fs.readFileSync(fullPath, 'utf-8')) as T;
+}
+
+const bscsRaw = loadJsonFile<SchemeJsonInput>('../../data/bscs-fa24.json');
+const bsaiRaw = loadJsonFile<SchemeJsonInput>('../../data/bsai-fa26.json');
+const regRaw = loadJsonFile<RegulationsJson>('../../data/regulations-2006.json');
 
 function genId(prefix: string): string {
   return `${prefix}_${crypto.randomUUID().replace(/-/g, '').slice(0, 16)}`;

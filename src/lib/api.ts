@@ -50,9 +50,20 @@ api.interceptors.request.use((cfg) => {
 });
 
 api.interceptors.response.use((response) => {
-  const payload = response.data as { data?: { sessionToken?: string } } | undefined;
-  if (payload?.data?.sessionToken && typeof payload.data.sessionToken === 'string') {
-    setSessionBearerToken(payload.data.sessionToken);
+  const body = response.data as { data?: unknown } | null | undefined;
+  if (
+    !body ||
+    typeof body !== 'object' ||
+    !('data' in body) ||
+    body.data === undefined
+  ) {
+    return Promise.reject(
+      new Error('Received an unexpected non-JSON response from the server. Please refresh and try again.')
+    );
+  }
+  const sessionToken = (body.data as { sessionToken?: unknown } | null)?.sessionToken;
+  if (typeof sessionToken === 'string' && sessionToken.length > 0) {
+    setSessionBearerToken(sessionToken);
   }
   if (response.config.url?.includes('/auth/logout')) {
     setSessionBearerToken(null);

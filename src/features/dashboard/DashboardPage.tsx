@@ -33,35 +33,45 @@ import {
   StatusPill,
 } from '../../components/ui/index.tsx';
 import { api, extractApiError, formatTerm, formatTermKeyLabel } from '../../lib/api.ts';
+import { useAuth } from '../../lib/authContext.tsx';
 
 interface PlanResponse extends PlanResult {
   courseMeta: Record<string, { title: string; credits: number; prereqs: string[][] }>;
 }
 
 export function DashboardPage() {
+  const { me } = useAuth();
+  const canLoadStudentData = Boolean(me && me.user.role === 'STUDENT' && !me.needsOnboarding);
+
   const gpaQuery = useQuery<GpaResult>({
     queryKey: ['gpa'],
+    enabled: canLoadStudentData,
     queryFn: async () => {
       const res = await api.get<{ data: GpaResult }>('/gpa');
+      if (!res.data?.data) throw new Error('Unable to load GPA summary.');
       return res.data.data;
     },
   });
 
   const auditQuery = useQuery<AuditResult>({
     queryKey: ['audit'],
+    enabled: canLoadStudentData,
     queryFn: async () => {
       const res = await api.get<{ data: AuditResult }>('/audit');
+      if (!res.data?.data) throw new Error('Unable to load degree audit.');
       return res.data.data;
     },
   });
 
   const planQuery = useQuery<PlanResponse>({
     queryKey: ['plan-preview', 'BALANCED'],
+    enabled: canLoadStudentData,
     queryFn: async () => {
       const res = await api.post<{ data: PlanResponse }>('/plans/generate', {
         strategy: 'BALANCED',
         includeSummer: false,
       });
+      if (!res.data?.data) throw new Error('Unable to generate roadmap preview.');
       return res.data.data;
     },
   });

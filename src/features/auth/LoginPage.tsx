@@ -9,6 +9,7 @@ import {
 } from '../../components/ui/index.tsx';
 import { api, extractApiError } from '../../lib/api.ts';
 import { useAuth } from '../../lib/authContext.tsx';
+import campusPanorama from '../../assets/images/islamabad_campus_panorama_1795911833193.jpg';
 
 export function LoginPage() {
   const { refetchMe, signInWithGoogle } = useAuth();
@@ -123,7 +124,25 @@ export function LoginPage() {
         </Link>
       </div>
 
-      <div className="w-full max-w-[420px] bg-white border border-[#E4E7EC] rounded-2xl shadow-[0_1px_2px_rgba(16,24,40,0.05)] p-6 sm:p-8">
+      <div className="w-full max-w-[440px] bg-white border border-[#E4E7EC] rounded-2xl shadow-[0_1px_2px_rgba(16,24,40,0.05)] overflow-hidden">
+        <div className="relative h-36 sm:h-40 w-full bg-[#101828]">
+          <img
+            src={campusPanorama}
+            alt="COMSATS University Islamabad Park Road Campus"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#101828]/85 via-[#101828]/30 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 px-6 sm:px-8 pb-4">
+            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/80">
+              COMSATS UNIVERSITY ISLAMABAD
+            </div>
+            <div className="text-[16px] font-semibold text-white mt-0.5">
+              Islamabad Campus · Student &amp; Demo Portal
+            </div>
+          </div>
+        </div>
+
+        <div className="p-6 sm:p-8">
         {!showAdminSetup ? (
           <>
             <div className="mb-6">
@@ -334,9 +353,10 @@ export function LoginPage() {
             </form>
           </>
         )}
+        </div>
       </div>
 
-      <div className="w-full max-w-[420px]">
+      <div className="w-full max-w-[440px]">
         <Disclaimer />
       </div>
     </div>
