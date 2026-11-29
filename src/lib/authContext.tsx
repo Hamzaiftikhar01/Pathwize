@@ -47,6 +47,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [firebaseReady, setFirebaseReady] = useState(false);
 
   useEffect(() => {
+    if (!auth) {
+      setFirebaseReady(true);
+      return;
+    }
     const unsub = onAuthStateChanged(auth, async (fbUser) => {
       if (fbUser) {
         try {
@@ -88,6 +92,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [queryClient]);
 
   const signInWithGoogle = useCallback(async (): Promise<MeData | null> => {
+    if (!auth) {
+      throw new Error('Google Sign-In is not configured in this environment.');
+    }
     const cred = await signInWithPopup(auth, googleAuthProvider);
     const token = await cred.user.getIdToken();
     setFirebaseBearerToken(token);
@@ -102,10 +109,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // ignore
     }
-    try {
-      await signOut(auth);
-    } catch {
-      // ignore
+    if (auth) {
+      try {
+        await signOut(auth);
+      } catch {
+        // ignore
+      }
     }
     setFirebaseBearerToken(null);
     setSessionBearerToken(null);

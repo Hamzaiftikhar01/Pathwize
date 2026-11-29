@@ -171,6 +171,11 @@ export async function requireAuth(
         return;
       }
 
+      if (!adminAuth) {
+        next(unauthenticated('Firebase authentication is not configured'));
+        return;
+      }
+
       const decoded = await adminAuth.verifyIdToken(bearerToken);
       const email = (decoded.email ?? `${decoded.uid}@firebase.local`).toLowerCase();
       const displayName =

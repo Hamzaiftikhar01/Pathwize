@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${SQL_USER:-pathwise}
+      POSTGRES_PASSWORD: ${SQL_PASSWORD:-change_me_local_only}
+      POSTGRES_DB: ${SQL_DB_NAME:-pathwise}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pathwise_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SQL_USER:-pathwise} -d ${SQL_DB_NAME:-pathwise}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pathwise_pgdata:
